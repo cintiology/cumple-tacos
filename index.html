@@ -136,7 +136,7 @@
     <video src="jesus.mp4" autoplay loop muted playsinline class="video-cumple"></video>
   </div>
 
-  <button class="btn-musica" id="btn-yt" onclick="activarCancion()">🎵 PONER CANCIÓN (Happy Birthday Lisa)</button>
+  <button class="btn-musica" id="btn-yt" onclick="activarCancion()">🎵 DALE PLAY</button>
   <div id="reproductor-yt" style="width:1px; height:1px; overflow:hidden; margin:0 auto;"></div>
 
   <div class="caja-info">
@@ -146,7 +146,7 @@
       📅 <strong>Lunes 7/12, 19 hs.</strong> <em>(pueden venir a partir de las 17)</em>
     </div>
 
-    <p><strong>Respondeme hoy así sé cuántos somos:</strong></p>
+    <p><strong>¿VENIS?:</strong></p>
 
     <div class="botones">
       <button class="btn btn-si" onclick="abrirForm('SI')">✅ TACOnfirmado</button>
@@ -254,12 +254,15 @@
       var cont = document.getElementById("reproductor-yt");
       var btn = document.getElementById("btn-yt");
       if (!cancionActiva) {
-        var ytSrc = ["https:/", "https://youtube.com", "embed", "0BEPiXneZ9A?autoplay=1&start=24&loop=1&playlist=0BEPiXneZ9A"].join("/");
-        cont.innerHTML = '<iframe width="1" height="1" src="' + ytSrc + '" allow="autoplay"></iframe>';
+        cont.style.width = "260px";
+        cont.style.height = "60px";
+        cont.innerHTML = '<iframe width="260" height="60" src="https://www.' + 'youtube' + '.com/embed/0BEPiXneZ9A?autoplay=1&start=24" allow="autoplay; encrypted-media" frameborder="0"></iframe>';
         btn.innerText = "🔇 SILENCIAR CANCIÓN";
         cancionActiva = true;
       } else {
         cont.innerHTML = "";
+        cont.style.width = "1px";
+        cont.style.height = "1px";
         btn.innerText = "🎵 PONER CANCIÓN (Happy Birthday Lisa)";
         cancionActiva = false;
       }
