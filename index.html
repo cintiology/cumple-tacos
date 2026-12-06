@@ -5,393 +5,173 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>¡MI CUMPLE TACOPADO! 🌮</title>
   <style>
-    /* Estilo clásico Web 1.0 - Página de Homero */
-    body {
-      background-color: #80C0FF;
-      font-family: "Times New Roman", Times, serif;
-      text-align: center;
-      margin: 0;
-      padding: 12px;
-      overflow-x: hidden;
-      color: #000080;
-    }
-
-    h1 {
-      font-size: 2.3em;
-      color: #000080;
-      text-shadow: 3px 3px #FFFF00;
-      margin: 8px 0;
-    }
-
-    .marquee-box {
-      background-color: #FFFF00;
-      border: 3px ridge #FF0000;
-      color: #FF0000;
-      font-size: 1.15em;
-      font-weight: bold;
-      padding: 5px;
-      margin-bottom: 10px;
-    }
-
-    /* Escenario del baile estilo Jesús */
-    .escenario {
-      position: relative;
-      display: inline-block;
-      margin: 10px auto 5px;
-    }
-
-    .personaje-contenedor {
-      position: relative;
-      width: 210px;
-      height: 265px;
-      margin: 0 auto;
-      animation: baile-jesus 0.55s infinite alternate ease-in-out;
-      cursor: pointer;
-    }
-
-    /* Contenedor de cabeza y pelo largo animado */
-    .cabeza-con-pelo {
-      position: relative;
-      width: 130px;
-      height: 145px;
-      margin: 0 auto;
-      z-index: 4;
-      animation: cabeceo 0.28s infinite alternate ease-in-out;
-    }
-
-    /* Melena larga animada detrás y a los costados */
-    .pelo-atras {
-      position: absolute;
-      top: 12px;
-      left: 10px;
-      width: 110px;
-      height: 145px;
-      background: #141010;
-      border-radius: 50% 50% 35% 35%;
-      z-index: 1;
-      animation: flamear-pelo 0.35s infinite alternate ease-in-out;
-      box-shadow: 0 4px 6px rgba(0,0,0,0.4);
-    }
-
-    .mechon-izq, .mechon-der {
-      position: absolute;
-      top: 35px;
-      width: 28px;
-      height: 125px;
-      background: #1a1515;
-      z-index: 3;
-      border-radius: 20px;
-    }
-
-    .mechon-izq {
-      left: 8px;
-      transform-origin: top center;
-      animation: mechon-bailando-izq 0.3s infinite alternate ease-in-out;
-    }
-
-    .mechon-der {
-      right: 8px;
-      transform-origin: top center;
-      animation: mechon-bailando-der 0.3s infinite alternate ease-in-out;
-    }
-
-    /* Tu cara real recortada */
-    .tu-cara {
-      width: 104px;
-      height: 104px;
-      border-radius: 50%;
-      object-fit: cover;
-      position: relative;
-      top: 8px;
-      z-index: 2;
-      border: 2px solid #141010;
-    }
-
-    /* Túnica blanca con banda roja */
-    .cuerpo-tunica {
-      width: 108px;
-      height: 125px;
-      background: #FFFFFF;
-      border: 3px solid #000;
-      border-radius: 40% 40% 10% 10%;
-      margin: -22px auto 0;
-      position: relative;
-      z-index: 2;
-      box-shadow: inset -10px 0 #E0E0E0;
-    }
-
-    .cuerpo-tunica::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 20px;
-      width: 22px;
-      height: 100%;
-      background: #FF0000;
-      transform: skewX(18deg);
-      border-left: 2px solid #000;
-      border-right: 2px solid #000;
-    }
-
-    /* Animaciones de baile y pelo */
-    @keyframes baile-jesus {
-      0% { transform: translateX(-20px) rotate(-7deg); }
-      100% { transform: translateX(20px) rotate(7deg); }
-    }
-
-    @keyframes cabeceo {
-      0% { transform: rotate(-9deg); }
-      100% { transform: rotate(9deg); }
-    }
-
-    @keyframes flamear-pelo {
-      0% { transform: scaleX(0.95) skewX(-5deg); }
-      100% { transform: scaleX(1.12) skewX(5deg); }
-    }
-
-    @keyframes mechon-bailando-izq {
-      0% { transform: rotate(8deg); }
-      100% { transform: rotate(-14deg); }
-    }
-
-    @keyframes mechon-bailando-der {
-      0% { transform: rotate(-8deg); }
-      100% { transform: rotate(14deg); }
-    }
-
-    /* Tacos flotantes */
-    .flotante {
-      position: fixed;
-      font-size: 2.3rem;
-      user-select: none;
-      cursor: pointer;
-      z-index: 1;
-      animation: girar-flotar 3s infinite linear;
-    }
-    .taco-1 { top: 8%; left: 4%; animation-duration: 2.4s; }
-    .taco-2 { top: 14%; right: 4%; animation-duration: 3.1s; }
-    .taco-3 { bottom: 18%; left: 3%; animation-duration: 2.7s; }
-    .taco-4 { bottom: 12%; right: 4%; animation-duration: 3.4s; }
-
-    @keyframes girar-flotar {
-      0% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-12px) rotate(180deg); }
-      100% { transform: translateY(0px) rotate(360deg); }
-    }
-
-    /* Caja principal de texto y botones */
-    .info-cumple {
-      background-color: #FFFFFF;
-      border: 4px outset #C0C0C0;
-      max-width: 460px;
-      margin: 10px auto;
-      padding: 15px;
-      font-size: 1.15em;
-      color: #000000;
-      position: relative;
-      z-index: 5;
-    }
-
-    .texto-invitacion {
-      font-size: 1.12em;
-      line-height: 1.4;
-      background: #FFF9D6;
-      border: 2px dashed #FF6600;
-      padding: 10px;
-      margin-bottom: 14px;
-    }
-
-    /* Botones de respuesta */
-    .opciones-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      align-items: center;
-      margin: 15px 0;
-    }
-
-    .btn-opcion {
-      width: 92%;
-      max-width: 340px;
-      padding: 12px 14px;
-      font-family: Arial, sans-serif;
-      font-size: 1.05em;
-      font-weight: bold;
-      border: 3px outset #FFFFFF;
-      cursor: pointer;
-      box-shadow: 3px 3px 0px #000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .btn-si {
-      background-color: #25D366;
-      color: #FFFFFF;
-      text-shadow: 1px 1px 1px #004d1a;
-    }
-
-    .btn-quizas {
-      background-color: #FFCC00;
-      color: #000000;
-    }
-
-    /* Botón NOTACOnfirmado escapista automático para celular */
-    .btn-no {
-      background-color: #FF3B30;
-      color: #FFFFFF;
-      position: relative;
-      animation: escapar-solo 2.2s infinite ease-in-out;
-    }
-
-    @keyframes escapar-solo {
-      0%   { transform: translate(0, 0) rotate(0deg); }
-      15%  { transform: translate(-28px, -6px) rotate(-4deg); }
-      30%  { transform: translate(32px, 5px) rotate(4deg); }
-      45%  { transform: translate(-22px, 7px) rotate(-3deg); }
-      60%  { transform: translate(26px, -7px) rotate(5deg); }
-      75%  { transform: translate(-15px, 0px) rotate(-2deg); }
-      100% { transform: translate(0, 0) rotate(0deg); }
-    }
-
-    /* Formulario dinámico */
-    .formulario-rsvp {
-      display: none;
-      background: #E6F2FF;
-      border: 3px inset #808080;
-      padding: 14px;
-      margin-top: 14px;
-      text-align: left;
-    }
-
-    .formulario-rsvp label {
-      display: block;
-      font-weight: bold;
-      margin-top: 8px;
-      font-family: Arial, sans-serif;
-      font-size: 0.95em;
-    }
-
-    .formulario-rsvp input[type="text"],
-    .formulario-rsvp input[type="number"] {
-      width: 94%;
-      padding: 8px;
-      margin-top: 4px;
-      font-size: 1em;
-      border: 2px inset #C0C0C0;
-    }
-
-    /* Selector Voy Solari vs Con acompañantes */
-    .selector-modalidad {
-      display: flex;
-      gap: 8px;
-      margin-top: 8px;
-      flex-wrap: wrap;
-    }
-
-    .btn-modalidad {
-      flex: 1;
-      min-width: 130px;
-      padding: 10px 8px;
-      font-family: Arial, sans-serif;
-      font-weight: bold;
-      font-size: 0.95em;
-      border: 3px outset #FFFFFF;
-      background: #DCDCDC;
-      color: #000000;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .btn-modalidad.activo {
-      background: #25D366;
-      color: #FFFFFF;
-      border: 3px inset #006622;
-      text-shadow: 1px 1px 1px #003311;
-    }
-
-    /* Carita animada del Indio Solari */
-    .indio-solari-animado {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 32px;
-      height: 32px;
-      flex-shrink: 0;
-      animation: baile-indio 0.38s infinite alternate ease-in-out;
-    }
-
-    @keyframes baile-indio {
-      0% { transform: rotate(-16deg) scale(1); }
-      100% { transform: rotate(16deg) scale(1.12); }
-    }
-
-    .btn-enviar-wsp {
-      display: block;
-      width: 100%;
-      margin-top: 14px;
-      padding: 12px;
-      background: #000080;
-      color: #FFFF00;
-      font-weight: bold;
-      font-size: 1.1em;
-      border: 3px outset #FFFFFF;
-      cursor: pointer;
-    }
-
-    /* Contador retro */
-    .panel-contador {
-      background: #000000;
-      color: #00FF00;
-      font-family: "Courier New", monospace;
-      border: 3px inset #808080;
-      padding: 10px;
-      max-width: 460px;
-      margin: 12px auto;
-      font-size: 0.98em;
-    }
-
-    .btn-sonido {
-      background-color: #FFFF00;
-      border: 3px outset #FFFFFF;
-      font-family: "Times New Roman", serif;
-      font-size: 1em;
-      font-weight: bold;
-      padding: 6px 12px;
-      cursor: pointer;
-      margin-bottom: 6px;
-    }
+    body { background: #80C0FF; font-family: "Times New Roman", serif; text-align: center; margin: 0; padding: 12px; overflow-x: hidden; color: #000080; }
+    h1 { font-size: 2.3em; text-shadow: 3px 3px #FFFF00; margin: 8px 0; }
+    .marquee-box { background: #FFFF00; border: 3px ridge #FF0000; color: #FF0000; font-size: 1.1em; font-weight: bold; padding: 5px; margin-bottom: 10px; }
+    .btn-sonido { background: #FFFF00; border: 3px outset #FFF; font-family: inherit; font-size: 1em; font-weight: bold; padding: 6px 14px; cursor: pointer; margin-bottom: 10px; }
+    .escenario { margin: 12px auto 5px; display: inline-block; }
+    .personaje { position: relative; width: 200px; height: 255px; margin: 0 auto; animation: baile 0.55s infinite alternate ease-in-out; }
+    .cabeza { position: relative; width: 130px; height: 140px; margin: 0 auto; z-index: 4; animation: cabeceo 0.28s infinite alternate ease-in-out; }
+    .pelo-atras { position: absolute; top: 10px; left: 8px; width: 114px; height: 145px; background: #141010; border-radius: 50% 50% 35% 35%; z-index: 1; animation: flamear 0.35s infinite alternate; }
+    .m-izq, .m-der { position: absolute; top: 32px; width: 26px; height: 120px; background: #1a1515; z-index: 3; border-radius: 20px; }
+    .m-izq { left: 6px; animation: m-izq 0.3s infinite alternate; }
+    .m-der { right: 6px; animation: m-der 0.3s infinite alternate; }
+    .tu-cara { width: 104px; height: 104px; border-radius: 50%; object-fit: cover; position: relative; top: 8px; z-index: 2; border: 2px solid #141010; background: #fff; }
+    .tunica { width: 106px; height: 120px; background: #FFF; border: 3px solid #000; border-radius: 40% 40% 10% 10%; margin: -22px auto 0; position: relative; z-index: 2; box-shadow: inset -10px 0 #E0E0E0; }
+    .tunica::after { content: ""; position: absolute; top: 0; left: 20px; width: 22px; height: 100%; background: #FF0000; transform: skewX(18deg); border-left: 2px solid #000; border-right: 2px solid #000; }
+    .taco { position: fixed; font-size: 2.2rem; z-index: 1; animation: girar 3s infinite linear; pointer-events: none; }
+    .t1 { top: 10%; left: 5%; } .t2 { top: 15%; right: 5%; animation-duration: 3.4s; }
+    .t3 { bottom: 18%; left: 4%; animation-duration: 2.7s; } .t4 { bottom: 14%; right: 5%; animation-duration: 3.1s; }
+    .caja-info { background: #FFF; border: 4px outset #C0C0C0; max-width: 440px; margin: 10px auto; padding: 15px; color: #000; position: relative; z-index: 5; }
+    .invitacion { font-size: 1.12em; line-height: 1.45; background: #FFF9D6; border: 2px dashed #FF6600; padding: 12px; margin-bottom: 14px; }
+    .botones { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+    .btn { width: 92%; max-width: 330px; padding: 12px; font-family: Arial, sans-serif; font-size: 1.05em; font-weight: bold; border: 3px outset #FFF; cursor: pointer; box-shadow: 3px 3px 0 #000; }
+    .btn-si { background: #25D366; color: #FFF; }
+    .btn-quizas { background: #FFCC00; color: #000; }
+    .btn-no { background: #FF3B30; color: #FFF; animation: escapar 2s infinite ease-in-out; }
+    .form-rsvp { display: none; background: #E6F2FF; border: 3px inset #808080; padding: 14px; margin-top: 15px; text-align: left; font-family: Arial, sans-serif; }
+    .form-rsvp label { display: block; font-weight: bold; margin-top: 10px; }
+    .form-rsvp input { width: 93%; padding: 8px; margin-top: 4px; font-size: 1em; border: 2px inset #C0C0C0; }
+    .modalidades { display: flex; gap: 8px; margin-top: 6px; }
+    .btn-mod { flex: 1; padding: 9px 6px; font-weight: bold; border: 3px outset #FFF; background: #DCDCDC; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn-mod.activo { background: #25D366; color: #FFF; border-style: inset; }
+    .indio { display: inline-block; animation: indio 0.35s infinite alternate; }
+    .btn-wsp { width: 100%; margin-top: 14px; padding: 12px; background: #000080; color: #FFFF00; font-weight: bold; font-size: 1.05em; border: 3px outset #FFF; cursor: pointer; }
+    .contador { background: #000; color: #00FF00; font-family: "Courier New", monospace; border: 3px inset #808080; padding: 10px; max-width: 440px; margin: 12px auto; font-size: 0.95em; }
+    @keyframes baile { 0% { transform: translateX(-18px) rotate(-6deg); } 100% { transform: translateX(18px) rotate(6deg); } }
+    @keyframes cabeceo { 0% { transform: rotate(-9deg); } 100% { transform: rotate(9deg); } }
+    @keyframes flamear { 0% { transform: scaleX(0.95); } 100% { transform: scaleX(1.12); } }
+    @keyframes m-izq { 0% { transform: rotate(8deg); } 100% { transform: rotate(-14deg); } }
+    @keyframes m-der { 0% { transform: rotate(-8deg); } 100% { transform: rotate(14deg); } }
+    @keyframes girar { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    @keyframes escapar { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-26px, -5px) rotate(-3deg); } 50% { transform: translate(28px, 5px) rotate(3deg); } 75% { transform: translate(-20px, 6px) rotate(-2deg); } }
+    @keyframes indio { 0% { transform: rotate(-16deg) scale(1); } 100% { transform: rotate(16deg) scale(1.15); } }
   </style>
 </head>
 <body>
-
-  <div class="flotante taco-1" onclick="tocarSonido()">🌮</div>
-  <div class="flotante taco-2" onclick="tocarSonido()">🌮</div>
-  <div class="flotante taco-3" onclick="tocarSonido()">🌮</div>
-  <div class="flotante taco-4" onclick="tocarSonido()">🌮</div>
-
-  <div class="marquee-box">
-    <marquee scrollamount="7">🌮 ¡MAÑANA CUMPLO AÑOS! ¡NOCHE DE TACOS EN ALSINA 48 DEPTO 4! 🌮</marquee>
-  </div>
-
+  <div class="taco t1">🌮</div><div class="taco t2">🌮</div><div class="taco t3">🌮</div><div class="taco t4">🌮</div>
+  <div class="marquee-box"><marquee scrollamount="7">🌮 ¡MAÑANA CUMPLO AÑOS! ¡NOCHE DE TACOS EN ALSINA 48 DEPTO 4! 🌮</marquee></div>
   <h1>¡Cumple TACOpado!</h1>
   <button class="btn-sonido" onclick="alternarMusica()">🔊 ACTIVAR / PAUSAR MÚSICA</button>
-
   <div class="escenario">
-    <div class="personaje-contenedor" onclick="tocarSonido()">
-      <div class="cabeza-con-pelo">
-        <div class="pelo-atras"></div>
-        <div class="mechon-izq"></div>
-        <div class="mechon-der"></div>
-        <!-- Guarda tu foto con el nombre mi-cara.png en la misma carpeta -->
+    <div class="personaje">
+      <div class="cabeza">
+        <div class="pelo-atras"></div><div class="m-izq"></div><div class="m-der"></div>
         <img src="mi-cara.png" alt="Mi cara" class="tu-cara">
       </div>
-      <div class="cuerpo-tunica"></div>
+      <div class="tunica"></div>
     </div>
   </div>
-
-  <div class="info-cumple">
+  <div class="caja-info">
+    <div class="invitacion">
+      <strong>Mañana cumplo años, estás invitado/a y el plan es TACOpado: 🌮</strong><br><br>
+      📍 <strong>Alsina 48 depto 4</strong><br>
+      📅 <strong>Lunes 7/12, 19 hs.</strong> <em>(pueden venir a partir de las 17)</em>
+    </div>
+    <p><strong>Respondeme hoy así sé cuántos somos:</strong></p>
+    <div class="botones">
+      <button class="btn btn-si" onclick="abrirForm('SI')">✅ TACOnfirmado</button>
+      <button class="btn btn-no" onclick="abrirForm('NO')">❌ NOTACOnfirmado</button>
+      <button class="btn btn-quizas" onclick="abrirForm('QUIZAS')">🤔 TACOmplicado (voy a ver si llego)</button>
+    </div>
+    <div id="form-rsvp" class="form-rsvp">
+      <div id="titulo-form" style="font-weight:bold; color:#000080;"></div>
+      <label>Tu nombre:</label>
+      <input type="text" id="nombre" placeholder="Escribí tu nombre">
+      <div id="bloque-si">
+        <label>¿Cómo venís?</label>
+        <div class="modalidades">
+          <button type="button" id="m-solari" class="btn-mod activo" onclick="setMod('SOLARI')">
+            <span>Voy Solari</span>
+            <span class="indio">
+              <svg viewBox="0 0 64 64" width="26" height="26">
+                <circle cx="32" cy="32" r="26" fill="#f1c27d" stroke="#000" stroke-width="2.5"/>
+                <circle cx="23" cy="31" r="7.5" fill="#111"/><circle cx="41" cy="31" r="7.5" fill="#111"/>
+                <line x1="30.5" y1="31" x2="33.5" y2="31" stroke="#000" stroke-width="2.5"/>
+                <path d="M22 43 Q32 39 42 43" fill="none" stroke="#3b2f2f" stroke-width="3"/>
+                <path d="M25 46 Q32 53 39 46" fill="none" stroke="#3b2f2f" stroke-width="3.5"/>
+              </svg>
+            </span>
+          </button>
+          <button type="button" id="m-acomp" class="btn-mod" onclick="setMod('ACOMP')">👥 Con acompañantes</button>
+        </div>
+        <div id="caja-acomp" style="display:none;">
+          <label>Cantidad de acompañantes:</label>
+          <input type="number" id="cant-acomp" min="1" max="15" value="1">
+        </div>
+      </div>
+      <button type="button" class="btn-wsp" onclick="enviarWsp()">📲 ENVIAR CONFIRMACIÓN POR WHATSAPP</button>
+    </div>
+  </div>
+  <div class="contador">
+    <strong>📊 CONTADOR DE TACOS:</strong><br>
+    ✅ Confirmados: <span id="c-si">0</span> | 🤔 Complicados: <span id="c-q">0</span> | ❌ No van: <span id="c-no">0</span>
+  </div>
+  <script>
+    var TEL = "5491124019640";
+    var opcion = "", mod = "SOLARI";
+    var stats = JSON.parse(localStorage.getItem("tacosStats")) || { si: 0, no: 0, q: 0 };
+    function pintarContador() {
+      document.getElementById("c-si").innerText = stats.si;
+      document.getElementById("c-no").innerText = stats.no;
+      document.getElementById("c-q").innerText = stats.q;
+    }
+    pintarContador();
+    function setMod(m) {
+      mod = m;
+      document.getElementById("m-solari").classList.toggle("activo", m === "SOLARI");
+      document.getElementById("m-acomp").classList.toggle("activo", m === "ACOMP");
+      document.getElementById("caja-acomp").style.display = m === "ACOMP" ? "block" : "none";
+    }
+    function abrirForm(op) {
+      opcion = op;
+      document.getElementById("form-rsvp").style.display = "block";
+      document.getElementById("bloque-si").style.display = op === "SI" ? "block" : "none";
+      var titulos = { SI: "✅ ¡TACOnfirmado! Completá tus datos:", NO: "❌ ¡Qué lástima! Dejame tu nombre:", QUIZAS: "🤔 ¡Ojalá llegues! Dejame tu nombre:" };
+      document.getElementById("titulo-form").innerText = titulos[op];
+      if (op === "SI") setMod("SOLARI");
+    }
+    function enviarWsp() {
+      var nombre = document.getElementById("nombre").value.trim();
+      if (!nombre) return alert("¡Por favor escribí tu nombre!");
+      var msg = "";
+      if (opcion === "SI") {
+        if (mod === "SOLARI") {
+          stats.si += 1;
+          msg = "✅ *TACOnfirmado* para tu cumple!\n👤 Nombre: " + nombre + "\n😎 Modalidad: Voy Solari (1 persona) 🌮🎉";
+        } else {
+          var ac = Math.max(1, parseInt(document.getElementById("cant-acomp").value) || 1);
+          stats.si += 1 + ac;
+          msg = "✅ *TACOnfirmado* para tu cumple!\n👤 Nombre: " + nombre + "\n👥 Con acompañantes: " + ac + " (Somos " + (1 + ac) + " en total) 🌮🎉";
+        }
+      } else if (opcion === "NO") {
+        stats.no += 1;
+        msg = "❌ *NOTACOnfirmado* para mañana.\n👤 Nombre: " + nombre + "\n¡Feliz cumple igual! 🎂";
+      } else {
+        stats.q += 1;
+        msg = "🤔 *TACOmplicado* (voy a ver si llego).\n👤 Nombre: " + nombre + "\n¡Te aviso mañana! 🌮";
+      }
+      localStorage.setItem("tacosStats", JSON.stringify(stats));
+      pintarContador();
+      var base = "https:/" + "/https://whatsapp.com" + TEL + "&text=";
+      window.open(base + encodeURIComponent(msg), "_blank");
+    }
+    var ctx = null, timer = null, play = false, idx = 0;
+    var notas = [261.63, 329.63, 392.00, 523.25, 392.00, 329.63, 293.66, 349.23, 440.00, 349.23];
+    function alternarMusica() {
+      if (play) { clearInterval(timer); play = false; return; }
+      play = true;
+      timer = setInterval(function() {
+        if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = "square"; o.frequency.value = notas[idx];
+        g.gain.setValueAtTime(0.07, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.18);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(); o.stop(ctx.currentTime + 0.18);
+        idx = (idx + 1) % notas.length;
+      }, 220);
+    }
+  </script>
+</body>
+</html>
