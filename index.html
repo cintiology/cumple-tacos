@@ -5,46 +5,200 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>¡MI CUMPLE TACOPADO! 🌮</title>
   <style>
-    body { background: #80C0FF; font-family: "Times New Roman", serif; text-align: center; margin: 0; padding: 12px; overflow-x: hidden; color: #000080; }
-    h1 { font-size: 2.3em; text-shadow: 3px 3px #FFFF00; margin: 8px 0; }
-    .marquee-box { background: #FFFF00; border: 3px ridge #FF0000; color: #FF0000; font-size: 1.1em; font-weight: bold; padding: 5px; margin-bottom: 10px; }
-    .btn-sonido { background: #FFFF00; border: 3px outset #FFF; font-family: inherit; font-size: 1em; font-weight: bold; padding: 6px 14px; cursor: pointer; margin-bottom: 10px; }
-    .escenario { margin: 12px auto 5px; display: inline-block; }
-    .personaje { position: relative; width: 200px; height: 255px; margin: 0 auto; animation: baile 0.55s infinite alternate ease-in-out; }
-    .cabeza { position: relative; width: 130px; height: 140px; margin: 0 auto; z-index: 4; animation: cabeceo 0.28s infinite alternate ease-in-out; }
-    .pelo-atras { position: absolute; top: 10px; left: 8px; width: 114px; height: 145px; background: #141010; border-radius: 50% 50% 35% 35%; z-index: 1; animation: flamear 0.35s infinite alternate; }
-    .m-izq, .m-der { position: absolute; top: 32px; width: 26px; height: 120px; background: #1a1515; z-index: 3; border-radius: 20px; }
-    .m-izq { left: 6px; animation: m-izq 0.3s infinite alternate; }
-    .m-der { right: 6px; animation: m-der 0.3s infinite alternate; }
-    .tu-cara { width: 104px; height: 104px; border-radius: 50%; object-fit: cover; position: relative; top: 8px; z-index: 2; border: 2px solid #141010; background: #fff; }
-    .tunica { width: 106px; height: 120px; background: #FFF; border: 3px solid #000; border-radius: 40% 40% 10% 10%; margin: -22px auto 0; position: relative; z-index: 2; box-shadow: inset -10px 0 #E0E0E0; }
-    .tunica::after { content: ""; position: absolute; top: 0; left: 20px; width: 22px; height: 100%; background: #FF0000; transform: skewX(18deg); border-left: 2px solid #000; border-right: 2px solid #000; }
-    .taco { position: fixed; font-size: 2.2rem; z-index: 1; animation: girar 3s infinite linear; pointer-events: none; }
-    .t1 { top: 10%; left: 5%; } .t2 { top: 15%; right: 5%; animation-duration: 3.4s; }
-    .t3 { bottom: 18%; left: 4%; animation-duration: 2.7s; } .t4 { bottom: 14%; right: 5%; animation-duration: 3.1s; }
-    .caja-info { background: #FFF; border: 4px outset #C0C0C0; max-width: 440px; margin: 10px auto; padding: 15px; color: #000; position: relative; z-index: 5; }
-    .invitacion { font-size: 1.12em; line-height: 1.45; background: #FFF9D6; border: 2px dashed #FF6600; padding: 12px; margin-bottom: 14px; }
-    .botones { display: flex; flex-direction: column; gap: 12px; align-items: center; }
-    .btn { width: 92%; max-width: 330px; padding: 12px; font-family: Arial, sans-serif; font-size: 1.05em; font-weight: bold; border: 3px outset #FFF; cursor: pointer; box-shadow: 3px 3px 0 #000; }
-    .btn-si { background: #25D366; color: #FFF; }
-    .btn-quizas { background: #FFCC00; color: #000; }
-    .btn-no { background: #FF3B30; color: #FFF; animation: escapar 2s infinite ease-in-out; }
-    .form-rsvp { display: none; background: #E6F2FF; border: 3px inset #808080; padding: 14px; margin-top: 15px; text-align: left; font-family: Arial, sans-serif; }
+    body {
+      background-color: #80C0FF;
+      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 12px;
+      overflow-x: hidden;
+      color: #000080;
+    }
+    h1 {
+      font-family: "Comic Sans MS", "Chalkboard SE", cursive;
+      font-size: 2.3em;
+      color: #000080;
+      text-shadow: 3px 3px 0px #FFFF00, -1px -1px 0px #FFFFFF;
+      margin: 8px 0;
+    }
+    .marquee-box {
+      background: #FFFF00;
+      border: 3px ridge #FF0000;
+      color: #FF0000;
+      font-family: "Comic Sans MS", cursive;
+      font-size: 1.05em;
+      font-weight: bold;
+      padding: 5px;
+      margin-bottom: 10px;
+    }
+    .btn-sonido {
+      display: block;
+      margin: 0 auto 12px;
+      background: #FFFF00;
+      border: 3px outset #FFFFFF;
+      font-family: "Comic Sans MS", cursive;
+      font-size: 0.95em;
+      font-weight: bold;
+      padding: 6px 14px;
+      cursor: pointer;
+    }
+    /* Escenario del GIF + tu cara encima */
+    .escenario {
+      position: relative;
+      width: 260px;
+      height: 230px;
+      margin: 5px auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gif-jesus {
+      width: 250px;
+      height: auto;
+      border-radius: 10px;
+      display: block;
+    }
+    /* Tu cara + melena ondulada bailando arriba del GIF */
+    .cabeza-montada {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      width: 96px;
+      height: 110px;
+      margin-left: -48px;
+      z-index: 5;
+      animation: baile-cabeza 0.52s infinite alternate ease-in-out;
+      pointer-events: none;
+    }
+    .pelo-svg {
+      position: absolute;
+      top: -6px;
+      left: -12px;
+      width: 120px;
+      height: 125px;
+      z-index: 1;
+      animation: onda-pelo 0.35s infinite alternate ease-in-out;
+    }
+    .tu-cara {
+      position: relative;
+      top: 8px;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      object-fit: cover;
+      z-index: 2;
+      border: 2px solid #2b1b17;
+    }
+    .taco {
+      position: fixed;
+      font-size: 2.1rem;
+      z-index: 1;
+      animation: girar 3s infinite linear;
+      pointer-events: none;
+    }
+    .t1 { top: 10%; left: 4%; } .t2 { top: 15%; right: 4%; animation-duration: 3.4s; }
+    .t3 { bottom: 18%; left: 3%; animation-duration: 2.7s; } .t4 { bottom: 14%; right: 4%; animation-duration: 3.1s; }
+    .caja-info {
+      background: #FFFFFF;
+      border: 4px outset #C0C0C0;
+      max-width: 440px;
+      margin: 8px auto;
+      padding: 15px;
+      color: #000000;
+      position: relative;
+      z-index: 6;
+    }
+    .invitacion {
+      font-size: 1em;
+      line-height: 1.5;
+      background: #FFF9D6;
+      border: 2px dashed #FF6600;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .botones {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn {
+      width: 94%;
+      max-width: 330px;
+      padding: 12px;
+      font-family: "Comic Sans MS", Verdana, sans-serif;
+      font-size: 1em;
+      font-weight: bold;
+      border: 3px outset #FFFFFF;
+      cursor: pointer;
+      box-shadow: 3px 3px 0px #000000;
+    }
+    .btn-si { background: #25D366; color: #FFFFFF; text-shadow: 1px 1px 0 #005511; }
+    .btn-quizas { background: #FFCC00; color: #000000; }
+    .btn-no { background: #FF3B30; color: #FFFFFF; animation: escapar 2s infinite ease-in-out; }
+    .form-rsvp {
+      display: none;
+      background: #E6F2FF;
+      border: 3px inset #808080;
+      padding: 14px;
+      margin-top: 15px;
+      text-align: left;
+      font-size: 0.95em;
+    }
     .form-rsvp label { display: block; font-weight: bold; margin-top: 10px; }
     .form-rsvp input { width: 93%; padding: 8px; margin-top: 4px; font-size: 1em; border: 2px inset #C0C0C0; }
     .modalidades { display: flex; gap: 8px; margin-top: 6px; }
-    .btn-mod { flex: 1; padding: 9px 6px; font-weight: bold; border: 3px outset #FFF; background: #DCDCDC; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
-    .btn-mod.activo { background: #25D366; color: #FFF; border-style: inset; }
+    .btn-mod {
+      flex: 1;
+      padding: 9px 6px;
+      font-weight: bold;
+      border: 3px outset #FFFFFF;
+      background: #DCDCDC;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-mod.activo { background: #25D366; color: #FFFFFF; border-style: inset; }
     .indio { display: inline-block; animation: indio 0.35s infinite alternate; }
-    .btn-wsp { width: 100%; margin-top: 14px; padding: 12px; background: #000080; color: #FFFF00; font-weight: bold; font-size: 1.05em; border: 3px outset #FFF; cursor: pointer; }
-    .contador { background: #000; color: #00FF00; font-family: "Courier New", monospace; border: 3px inset #808080; padding: 10px; max-width: 440px; margin: 12px auto; font-size: 0.95em; }
-    @keyframes baile { 0% { transform: translateX(-18px) rotate(-6deg); } 100% { transform: translateX(18px) rotate(6deg); } }
-    @keyframes cabeceo { 0% { transform: rotate(-9deg); } 100% { transform: rotate(9deg); } }
-    @keyframes flamear { 0% { transform: scaleX(0.95); } 100% { transform: scaleX(1.12); } }
-    @keyframes m-izq { 0% { transform: rotate(8deg); } 100% { transform: rotate(-14deg); } }
-    @keyframes m-der { 0% { transform: rotate(-8deg); } 100% { transform: rotate(14deg); } }
+    .btn-wsp {
+      width: 100%;
+      margin-top: 14px;
+      padding: 12px;
+      background: #000080;
+      color: #FFFF00;
+      font-family: "Comic Sans MS", sans-serif;
+      font-weight: bold;
+      font-size: 1.05em;
+      border: 3px outset #FFFFFF;
+      cursor: pointer;
+    }
+    .contador {
+      background: #000000;
+      color: #00FF00;
+      font-family: "Courier New", monospace;
+      border: 3px inset #808080;
+      padding: 10px;
+      max-width: 440px;
+      margin: 12px auto;
+      font-size: 0.9em;
+    }
+    @keyframes baile-cabeza {
+      0% { transform: translate(-14px, -2px) rotate(-10deg); }
+      100% { transform: translate(14px, 3px) rotate(10deg); }
+    }
+    @keyframes onda-pelo {
+      0% { transform: scaleX(0.95) skewX(-4deg); }
+      100% { transform: scaleX(1.06) skewX(4deg); }
+    }
     @keyframes girar { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-    @keyframes escapar { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-26px, -5px) rotate(-3deg); } 50% { transform: translate(28px, 5px) rotate(3deg); } 75% { transform: translate(-20px, 6px) rotate(-2deg); } }
+    @keyframes escapar {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(-26px, -5px) rotate(-3deg); }
+      50% { transform: translate(28px, 5px) rotate(3deg); }
+      75% { transform: translate(-20px, 6px) rotate(-2deg); }
+    }
     @keyframes indio { 0% { transform: rotate(-16deg) scale(1); } 100% { transform: rotate(16deg) scale(1.15); } }
   </style>
 </head>
@@ -53,15 +207,18 @@
   <div class="marquee-box"><marquee scrollamount="7">🌮 ¡MAÑANA CUMPLO AÑOS! ¡NOCHE DE TACOS EN ALSINA 48 DEPTO 4! 🌮</marquee></div>
   <h1>¡Cumple TACOpado!</h1>
   <button class="btn-sonido" onclick="alternarMusica()">🔊 ACTIVAR / PAUSAR MÚSICA</button>
+
   <div class="escenario">
-    <div class="personaje">
-      <div class="cabeza">
-        <div class="pelo-atras"></div><div class="m-izq"></div><div class="m-der"></div>
-        <img src="mi-cara.png" alt="Mi cara" class="tu-cara">
-      </div>
-      <div class="tunica"></div>
+    <img src="jesus.gif" alt="Jesús Bailarín" class="gif-jesus">
+    <div class="cabeza-montada">
+      <!-- Melena ondulada natural en SVG -->
+      <svg class="pelo-svg" viewBox="0 0 120 125">
+        <path d="M25,45 C15,65 12,95 22,115 C32,122 45,112 45,95 L75,95 C75,112 88,122 98,115 C108,95 105,65 95,45 C90,15 30,15 25,45 Z" fill="#231712" stroke="#110a08" stroke-width="2"/>
+      </svg>
+      <img src="mi-cara.png" alt="Mi cara" class="tu-cara">
     </div>
   </div>
+
   <div class="caja-info">
     <div class="invitacion">
       <strong>Mañana cumplo años, estás invitado/a y el plan es TACOpado: 🌮</strong><br><br>
@@ -74,6 +231,7 @@
       <button class="btn btn-no" onclick="abrirForm('NO')">❌ NOTACOnfirmado</button>
       <button class="btn btn-quizas" onclick="abrirForm('QUIZAS')">🤔 TACOmplicado (voy a ver si llego)</button>
     </div>
+
     <div id="form-rsvp" class="form-rsvp">
       <div id="titulo-form" style="font-weight:bold; color:#000080;"></div>
       <label>Tu nombre:</label>
@@ -103,10 +261,12 @@
       <button type="button" class="btn-wsp" onclick="enviarWsp()">📲 ENVIAR CONFIRMACIÓN POR WHATSAPP</button>
     </div>
   </div>
+
   <div class="contador">
     <strong>📊 CONTADOR DE TACOS:</strong><br>
     ✅ Confirmados: <span id="c-si">0</span> | 🤔 Complicados: <span id="c-q">0</span> | ❌ No van: <span id="c-no">0</span>
   </div>
+
   <script>
     var TEL = "5491124019640";
     var opcion = "", mod = "SOLARI";
@@ -153,8 +313,8 @@
       }
       localStorage.setItem("tacosStats", JSON.stringify(stats));
       pintarContador();
-      var base = "https:/" + "/https://whatsapp.com" + TEL + "&text=";
-      window.open(base + encodeURIComponent(msg), "_blank");
+      var destino = ["https:/", "wa.me", TEL].join("/") + "?text=" + encodeURIComponent(msg);
+      window.open(destino, "_blank");
     }
     var ctx = null, timer = null, play = false, idx = 0;
     var notas = [261.63, 329.63, 392.00, 523.25, 392.00, 329.63, 293.66, 349.23, 440.00, 349.23];
